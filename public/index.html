@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperCheck – Is this paper trustworthy?</title>
+  <meta name="description" content="Check whether a scholarly paper, or any paper it cites, has been retracted or corrected.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/home.js" defer></script>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        PaperCheck
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/check">Check a paper</a>
+        <a href="/about">About</a>
+        <a href="/help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container stack">
+      <section class="hero">
+        <h1>Is this paper trustworthy?</h1>
+        <p class="lede">Paste a DOI to see whether a paper, or any paper it cites, has been retracted, corrected, or flagged by its publisher.</p>
+        <form class="search-form" action="/check" method="get">
+          <label for="home-q">DOI, doi.org link, or paper title</label>
+          <div class="search-row">
+            <input id="home-q" name="q" type="text" placeholder="10.1177/1758835920922055" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit">Check paper</button>
+          </div>
+          <p class="hint">Try the example above: a cancer study retracted in 2023.</p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="stats-heading">
+        <div class="card-head">
+          <h2 id="stats-heading">Retractions on record</h2>
+          <span class="hint">Live from Crossref and Retraction Watch</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-value" id="stat-total">—</span>
+            <span class="stat-label">retraction notices in Crossref</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-peak">—</span>
+            <span class="stat-label" id="stat-peak-label">peak year</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-top">—</span>
+            <span class="stat-label" id="stat-top-label">publisher with the most notices</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="year-heading">
+          <div class="card-head">
+            <h2 id="year-heading">Retraction notices by year</h2>
+          </div>
+          <div class="chart-box"><canvas id="year-chart" role="img" aria-label="Bar chart of retraction notices published each year"></canvas></div>
+        </section>
+        <section class="card" aria-labelledby="publisher-heading">
+          <div class="card-head">
+            <h2 id="publisher-heading">Publishers with the most notices</h2>
+          </div>
+          <div class="chart-box"><canvas id="publisher-chart" role="img" aria-label="Bar chart of retraction notices by publisher"></canvas></div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="recent-heading">
+        <div class="card-head">
+          <h2 id="recent-heading">Recently checked</h2>
+          <a href="/check">Check a paper</a>
+        </div>
+        <div id="recent-list">
+          <div class="skeleton"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>PaperCheck · INST377 final project</span>
+      <span>Data: <a href="https://www.crossref.org/">Crossref</a> and <a href="https://retractionwatch.com/">Retraction Watch</a></span>
+    </div>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help – PaperCheck</title>
+  <meta name="description" content="How to use PaperCheck and what each status means.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        PaperCheck
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/check">Check a paper</a>
+        <a href="/about">About</a>
+        <a href="/help" aria-current="page">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container stack">
+      <h1>How to use PaperCheck</h1>
+
+      <ol class="steps grid-3">
+        <li class="card">
+          <span class="step-num">1</span>
+          <h2>Find the DOI</h2>
+          <p class="meta" style="margin-top: 0.5rem">It is usually printed on the first page of the paper or on the journal's article page, and starts with <code>10.</code></p>
+        </li>
+        <li class="card">
+          <span class="step-num">2</span>
+          <h2>Paste and check</h2>
+          <p class="meta" style="margin-top: 0.5rem">Enter the DOI, a doi.org link, or the paper's title on the <a href="/check">Check a paper</a> page. A title shows the closest matches to pick from.</p>
+        </li>
+        <li class="card">
+          <span class="step-num">3</span>
+          <h2>Read the result</h2>
+          <p class="meta" style="margin-top: 0.5rem">Look at the status badge first, open any notices, then review the cited works that were flagged.</p>
+        </li>
+      </ol>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>What each status means</h2>
+        </div>
+        <table class="status-table">
+          <tr><td><span class="badge badge-ok">No notices</span></td><td>No retraction or correction notice was found. This is not a judgment that the paper is correct.</td></tr>
+          <tr><td><span class="badge badge-corrected">Corrected</span></td><td>A correction or erratum was published. Read it before citing the paper.</td></tr>
+          <tr><td><span class="badge badge-concern">Expression of concern</span></td><td>The publisher has flagged doubts about the work. Treat the findings with caution.</td></tr>
+          <tr><td><span class="badge badge-retracted">Retracted</span></td><td>The paper was withdrawn. Do not cite it as valid evidence.</td></tr>
+        </table>
+      </section>
+
+      <section class="card faq">
+        <div class="card-head">
+          <h2>Common questions</h2>
+        </div>
+        <details>
+          <summary>Why can't PaperCheck find my paper?</summary>
+          <p>Check the DOI for typos, or search by title instead. Many preprints and datasets use DataCite DOIs, which Crossref does not cover.</p>
+        </details>
+        <details>
+          <summary>Why are only some cited works checked?</summary>
+          <p>Only references that include a DOI can be checked, and PaperCheck checks up to 40 per paper to keep results fast. Some publishers do not share reference lists at all.</p>
+        </details>
+        <details>
+          <summary>Where does "Recently checked" come from?</summary>
+          <p>Every successful check is saved to our database with the paper's DOI, title and status. No personal information is stored.</p>
+        </details>
+        <details>
+          <summary>How current is the data?</summary>
+          <p>Paper lookups are live from Crossref. The retraction charts on the home page are cached for up to a day.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>PaperCheck · INST377 Final Project</span>
+      <span>Data: <a href="https://www.crossref.org/">Crossref</a> and <a href="https://retractionwatch.com/">Retraction Watch</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
