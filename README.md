@@ -1,6 +1,6 @@
 # PaperCheck
  
-Live site: [(https://inst-377-paper-check.vercel.app/)]
+Live site: (https://inst-377-paper-check.vercel.app/)
  
 ## Description
  
