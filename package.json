@@ -1,0 +1,19 @@
+{
+  "name": "papercheck",
+  "version": "1.0.0",
+  "description": "Check whether scholarly paper, or any paper cited, has been retracted or corrected.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
